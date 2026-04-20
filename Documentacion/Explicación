@@ -1,0 +1,10 @@
+Por nombre-Leyendo la documentación, parte de pokemon, te explica como llamar por nombre del pokemon, devuelve todos los atributos de un pokemon y links a los grupos a los que pertenece y a sus respectivas habilidades, buscadas dentro de la misma API y links a sus recursos como audios y sprites. Como es una API solo de consumo solo se puede usar el método HTTP "GET" y en este caso la url queda como /Pokémon (para definir que tipo de dato se quiere buscar, en este caso un pokemon)/{nombre del pokemon}. Con la URL https://pokeapi.co/api/v2/pokemon/ditto/ devuelve status 200 y se puede mostrar por ejemplo sus sprites, sus archivos de sonido, su generación y sus habilidades.
+
+Por ID- funciona de misma forma que la búsqueda por nombre y devuelve los mismos datos, lo único que cambia es que en la URL no se manda el nombre sino el ID https://pokeapi.co/api/v2/pokemon/35/
+
+
+Cantidad delimitada- En el docs te explica como limitar la búsqueda. La URL queda como: https://pokeapi.co/api/v2/pokemon/?limit=20. Esto lo que hace es traer el nombre y link dentro de la API a los primero 20 pokemons de la lista. También trae la cantidad total. El status es 200
+
+Por tipo- https://pokeapi.co/api/v2/type/:nombre/ Esta explicado en el docs y trae con un status 200 la información sobre un tipo, incluyendo su relación con otros tipos y el link de la API para visualizar dichos tipos, una lista de movimientos con sus links, y las características generales
+
+Error- Cuando se busca con un recurso que no existe como :https://pokeapi.co/api/v2/typp/ devuelve status 400 y un mensaje "Bad request"
