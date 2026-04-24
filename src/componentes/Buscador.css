@@ -1,0 +1,14 @@
+    .search-container {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+    justify-content: center;
+}
+
+.cargando{
+    padding: 5%;
+    border-radius: 15px;
+     text-align: center;
+     border: 3px solid yellow;
+    background-color: #ffff0024;
+}

@@ -1,0 +1,16 @@
+ 
+ button{
+ padding: 15px 30px;
+    font-size: 16px;
+    font-weight: 500;
+    background-color: yellow;
+    color: rgb(0, 0, 0);
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+ }
+
+ button:hover {
+    transform: translateY(-2px);
+}
