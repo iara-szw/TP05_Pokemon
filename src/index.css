@@ -2,8 +2,8 @@
 
 body {
     font-family: 'Roboto', sans-serif;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    min-height: 100vh;
+    background-color: #6394e9db;
+        min-height: 100vh;
     margin: 0;
     padding: 20px;
     display: flex;
@@ -11,10 +11,14 @@ body {
     align-items: center;
     color: #333;
 }
-
+img{
+        width: 20%;
+    margin-left: 40%;
+}
 .container {
     background: rgba(255, 255, 255, 0.95);
-    border-radius: 20px;
+    border-radius: 15px;
+    border: 5px yellow solid;
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
     padding: 40px;
     max-width: 600px;
@@ -24,7 +28,7 @@ body {
 
 h1 {
     text-align: center;
-    color: #4a5568;
+    color: #000000;
     margin-bottom: 30px;
     font-weight: 700;
     text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
@@ -49,16 +53,16 @@ input[type="text"] {
 }
 
 input[type="text"]:focus {
-    border-color: #667eea;
-    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    border-color: yellow;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
 }
 
 button {
     padding: 15px 30px;
     font-size: 16px;
     font-weight: 500;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    color: white;
+       background-color: yellow;
+    color: #000000;
     border: none;
     border-radius: 50px;
     cursor: pointer;
@@ -101,8 +105,8 @@ button:hover {
     padding: 30px;
     border-radius: 15px;
     display: none;
-    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-    color: white;
+background-color: #abc6ff;
+    color: rgb(0, 0, 0);
     text-align: center;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
     animation: fadeIn 0.5s ease-in-out;
@@ -116,12 +120,14 @@ button:hover {
 .pokemon-info h2 {
     margin-bottom: 20px;
     font-size: 2em;
-    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
 }
 
 .pokemon-info img {
     max-width: 200px;
+    border: 2px solid yellow;
     height: auto;
+    margin: 0;
+    background-color: white;
     border-radius: 15px;
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
     margin-bottom: 20px;
@@ -137,7 +143,7 @@ button:hover {
     color: #e53e3e;
     display: none;
     text-align: center;
-    background: #fed7d7;
+    background: #ffffff;
     padding: 15px;
     border-radius: 10px;
     border: 1px solid #feb2b2;
