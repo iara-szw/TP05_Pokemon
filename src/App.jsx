@@ -12,7 +12,7 @@ function App() {
     
     <div className="container">
           <img src="src\componentes\img\pokebola.png" alt="Pokebola" />
-
+        <h1>PokeDex</h1>
       <Buscador onSearch={setPokemon} onError={setError} />
       <CardPokemon pokemon={pokemon} error={error} />
     </div>

@@ -41,12 +41,15 @@ function Buscador({ onSearch, onError }) {
   }
 
   return (
+    <>
     <div className="search-container">
       <Input name="nombreBuscar" onChange={(e) => setNombreBuscar(e.target.value)} onKeyDown={handleKeyDown} />
       <Boton onClick={handleBuscar} text="Buscar" />
 
-      {cargando && <div className="cargando">Cargando...</div>}
+    
     </div>
+      {cargando && <div className="cargando">Cargando...</div>}
+      </>
   )
 }
 

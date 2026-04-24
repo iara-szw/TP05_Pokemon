@@ -1,9 +1,8 @@
 .pokemon-info{
-     border: none;
-    padding: 30px;
+    padding: 5%;
     border-radius: 15px;
+    border: 3px solid yellow;
     display: none;
-    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
     color: white;
     text-align: center;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
@@ -21,11 +20,19 @@
     font-size: 2em;
     text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
 }
+.error{
+    padding: 5%;
+    border-radius: 15px;
+     text-align: center;
+     border: 3px solid yellow;
+    background-color: #ffff0024;
 
+}
 .pokemon-info img {
     margin:0%;
     max-width: 30%;
     height: auto;
+    background-color: white;
     border-radius: 15px;
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
     margin-bottom: 2%;
