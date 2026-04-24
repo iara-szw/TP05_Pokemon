@@ -1,11 +1,4 @@
-async function buscarPokemon(nombre) {
-  const searchInput = document.getElementById('').value.toLowerCase();
-    const pokemonCard = document.getElementById('pokemonCard');
-    
-    if (searchInput === '') {
-        pokemonCard.style.display = 'none'; // Ocultar la card si no hay nada buscado
-        return;
-    }
+async function BuscarPokemon(nombre) {
     const url = `https://pokeapi.co/api/v2/pokemon/${nombre}`;
     const respuesta = await fetch(url);
     if (!respuesta.ok) {
@@ -20,4 +13,4 @@ async function buscarPokemon(nombre) {
     pokemon.tipos = datos.types.map(t => t.type.name.charAt(0).toUpperCase() + t.type.name.slice(1)).join(', ');
     return pokemon;
 }
-export default buscarPokemon;
+export default BuscarPokemon;

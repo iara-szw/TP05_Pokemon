@@ -1,6 +1,16 @@
-   function Input(){
+import './input.css'
+
+function Input({ value, onChange, onKeyDown, placeholder }) {
     return (
-            <input type="text" placeholder="Ingresa el nombre del Pokémon" required></input>
-        )
-   }
-export default Input;
+        <input
+            type="text"
+            name="pokemonName"
+            placeholder={placeholder || 'Ingresa el nombre del Pokémon'}
+            value={value}
+            onChange={onChange}
+            onKeyDown={onKeyDown}
+        />
+    )
+}
+
+export default Input

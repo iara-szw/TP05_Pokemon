@@ -1,33 +1,34 @@
 import { useState } from 'react'
 import Boton from './Boton.jsx'
 import Input from './input.jsx'
-import buscarPokemon from './API.jsx'
+import BuscarPokemon from './API.jsx'
 import './Buscador.css'
-import CardPokemon from './CardPokemon.jsx'
 
-function Buscador() {
-  const [nombreBuscar, setNombreBuscar] = useState()
-  const [pokemon, setPokemon] = useState()
-  const [cargando, setCargando] = useState()
-  const [error, setError] = useState()
+function Buscador({ onSearch, onError }) {
+  const [nombreBuscar, setNombreBuscar] = useState('')
+  const [cargando, setCargando] = useState(false)
 
   const handleBuscar = async () => {
-    const nombre = nombreBuscar.trim().toLowerCase()
+    const nombre = (nombreBuscar || '').trim().toLowerCase()
     if (!nombre) {
-      setError('Ingresa un nombre de pokemon para buscar')
-      setPokemon(null)
+      const msg = 'Ingresa un nombre de pokemon para buscar'
+      if (onError) onError(msg)
+      if (onSearch) onSearch(null)
       return
     }
 
-    setError('')
+    if (onError) onError('')
     setCargando(true)
-    setPokemon(null)
+    if (onSearch) onSearch(null)
 
     try {
-      const resultado = await buscarPokemon(nombre)
-      setPokemon(resultado)
-    } catch {
-      setError('Pokémon no encontrado. Verifica el nombre e intenta de nuevo.')
+      const resultado = await BuscarPokemon(nombre)
+      if (onSearch) onSearch(resultado)
+      if (onError) onError('')
+    } catch (err) {
+      const msg = 'Pokémon no encontrado. Verifica el nombre e intenta de nuevo.'
+      if (onSearch) onSearch(null)
+      if (onError) onError(msg)
     } finally {
       setCargando(false)
     }
@@ -41,11 +42,10 @@ function Buscador() {
 
   return (
     <div className="search-container">
-      <Input onChange={(e) => setNombreBuscar(e.target.value)} onKeyDown={handleKeyDown}/>
+      <Input name="nombreBuscar" onChange={(e) => setNombreBuscar(e.target.value)} onKeyDown={handleKeyDown} />
       <Boton onClick={handleBuscar} text="Buscar" />
 
       {cargando && <div className="cargando">Cargando...</div>}
-      {error && <div className="error">{error}</div>}
     </div>
   )
 }
